@@ -11,14 +11,17 @@ and integrated with CI/CD through GitHub Actions.
 - The project has a knowledge base in JIRA and Confluence under the key `PRT`, and the user must review it before
   a resource is created in JIRA or Confluence.
 - A request for new development must be turned into user stories (there can be more than 1) in JIRA
-  following this format (`[]` must be lists):
+  following this format (`- [ ]` must be checkboxes):
   ```
   As a <role> I want <feature> so that <benefit>
 
   ## Acceptance criteria
-  [] <acceptance criterion 1>
-  [] <acceptance criterion N>
+  - [ ] <acceptance criterion 1>
+  - [ ] <acceptance criterion N>
   ```
+- Acceptance criteria are Jira checkboxes (a task list) that can be ticked off, never literal `[]` or `[ ]`
+  text: through the Atlassian MCP, send the description as HTML with each criterion as
+  `<ul data-type="task-list"><li data-type="task-item"><input type="checkbox"> <criterion></li></ul>`.
 - A user story must set these ticket properties:
   - Priority
   - Label (e.g.: `web`, `api`, `panel`, etc.) - it can have more than 1, plus the system it belongs to
