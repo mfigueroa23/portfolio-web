@@ -2,7 +2,7 @@
 # is JavaScript and HTML, the same for every target platform, so it is built once and natively.
 # An empty API_URL or AGENT_URL (unset CI secret) falls back to production (scripts/ng.mjs).
 FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94 AS build
-RUN npm install -g pnpm@12.6.0
+RUN npm install -g --ignore-scripts pnpm@12.30.1
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
