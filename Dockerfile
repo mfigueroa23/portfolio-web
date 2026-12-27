@@ -1,7 +1,7 @@
 # Stage 0: build the app. It runs on the build platform (--platform=$BUILDPLATFORM): the output
 # is JavaScript and HTML, the same for every target platform, so it is built once and natively.
 # An empty API_URL or AGENT_URL (unset CI secret) falls back to production (scripts/ng.mjs).
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94 AS build
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 RUN npm install -g --ignore-scripts pnpm@12.30.1
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -17,7 +17,7 @@ RUN pnpm build
 # runs once, on the build platform: run per target platform in parallel, the renders shared
 # the builder's network (release 4.0.0 failed on a port collision). The server also checks
 # here that API_URL and AGENT_URL are plain http(s) origins, so an invalid one fails the build.
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94 AS ssr-pages
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS ssr-pages
 COPY --from=build /app/dist/devsonic.cl/server /app/server
 COPY --from=build /app/dist/devsonic.cl/browser /app/browser
 COPY docker/render-ssr-pages.mjs /app/
@@ -35,7 +35,7 @@ RUN echo '__CSP_SCRIPT_HASHES__' > /work/csp-script-sources.txt \
 # Final image: one unprivileged Node process serving the prerendered pages and static files,
 # rendering /projects, /experience and /blog (and their /es versions) on demand, with the
 # security headers, cache policy and language redirect that nginx used to apply.
-FROM node:26-alpine@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 ENV NODE_ENV=production PORT=8080
 # Alpine fixes published after the base image, and no npm/npx: the server only runs `node`, and
 # the bundled npm only adds packages to patch.
